@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Personalized Theakramco | Custom Magnets & Gifts</title>
+  <meta name="description" content="Custom photo magnets, mugs, keyrings and personalised gifts made from your memories. UK launch, worldwide later." />
+  <link rel="preload" href="styles.css" as="style" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Personalized Theakramco home">
+      <span class="logo-mark">🧲</span>
+      <span><strong>Personalized</strong><small>Theakramco</small></span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" onclick="toggleMenu()">☰</button>
+    <nav id="nav" class="nav">
+      <a href="#shop">Shop</a>
+      <a href="#upload">Upload</a>
+      <a href="#how">How it works</a>
+      <a href="#contact">Contact</a>
+      <button class="cart-btn" onclick="openCart()">🛒 <span id="cartCount">0</span></button>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">UK Launch • Handmade by us</p>
+        <h1>Custom magnets & gifts made from your memories.</h1>
+        <p>Upload your favourite photo, add a message, and we’ll create beautiful personalised keepsakes for your family, friends, wedding, pet or business.</p>
+        <div class="actions">
+          <a class="btn primary" href="#shop">Shop best sellers</a>
+          <a class="btn ghost" href="#upload">Upload photos</a>
+        </div>
+        <div class="trust">
+          <span>🔒 Secure checkout ready</span>
+          <span>🚚 UK delivery</span>
+          <span>🌍 Worldwide later</span>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Product preview">
+        <div class="magnet-preview">
+          <div class="photo-placeholder">Your Photo</div>
+          <p>Love You Mum 💜</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section compact">
+      <h2>Popular categories</h2>
+      <div class="category-grid">
+        <a href="#shop">Photo Magnets</a>
+        <a href="#shop">Wedding Magnets</a>
+        <a href="#shop">Pet Gifts</a>
+        <a href="#shop">Mugs</a>
+      </div>
+    </section>
+
+    <section id="shop" class="section">
+      <div class="section-head">
+        <h2>Shop best sellers</h2>
+        <p>Simple launch catalog in GBP. You can change prices anytime.</p>
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <section id="how" class="section split">
+      <div>
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li><strong>Choose product</strong><span>Select magnet, mug, keyring or sticker.</span></li>
+          <li><strong>Upload photo</strong><span>Use your phone camera or gallery.</span></li>
+          <li><strong>Add instructions</strong><span>Names, dates, text or layout notes.</span></li>
+          <li><strong>We print & deliver</strong><span>You make it by hand and ship from the UK.</span></li>
+        </ol>
+      </div>
+      <div class="info-card">
+        <h3>Built for weak internet</h3>
+        <p>No heavy videos, no big sliders, small CSS/JS, lazy product rendering, and mobile-first layout.</p>
+      </div>
+    </section>
+
+    <section id="upload" class="section upload-section">
+      <div class="section-head">
+        <h2>Upload your photo</h2>
+        <p>This launch form prepares customer order details. Later we can connect it to email, Stripe, Cloudinary and your admin dashboard.</p>
+      </div>
+      <form class="order-form" onsubmit="submitOrder(event)">
+        <label>Full name
+          <input required name="name" placeholder="Your name" />
+        </label>
+        <label>Email
+          <input required type="email" name="email" placeholder="you@example.com" />
+        </label>
+        <label>Choose product
+          <select name="product" required></select>
+        </label>
+        <label>Upload photo
+          <input type="file" name="photo" accept="image/*" />
+        </label>
+        <label>Instructions
+          <textarea name="notes" rows="4" placeholder="Example: Please write Happy Birthday Sarah in purple text."></textarea>
+        </label>
+        <button class="btn primary" type="submit">Send order request</button>
+        <p id="formMessage" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="section reviews">
+      <h2>Customer reviews</h2>
+      <div class="review-grid">
+        <blockquote>★★★★★ “Beautiful gift idea. The magnets look lovely on the fridge.”</blockquote>
+        <blockquote>★★★★★ “Fast, friendly service and perfect for family photos.”</blockquote>
+        <blockquote>★★★★★ “Great personalised gift for grandparents.”</blockquote>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <h2>Contact Personalized Theakramco</h2>
+      <p>Email: <a href="mailto:hello@personalizedtheakramco.co.uk">hello@personalizedtheakramco.co.uk</a></p>
+      <p class="muted">You can change this email after buying your domain.</p>
+    </section>
+  </main>
+
+  <div id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-panel">
+      <button class="close" onclick="closeCart()" aria-label="Close cart">×</button>
+      <h2>Your cart</h2>
+      <div id="cartItems"></div>
+      <div class="cart-total">
+        <span>Total</span><strong id="cartTotal">£0.00</strong>
+      </div>
+      <button class="btn primary full" onclick="checkout()">Checkout</button>
+      <p class="muted small">Stripe/PayPal can be connected later. This free version stores cart in the browser.</p>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Mobile quick actions">
+    <a href="#home">🏠<span>Home</span></a>
+    <a href="#shop">🛍<span>Shop</span></a>
+    <a href="#upload">➕<span>Upload</span></a>
+    <button onclick="openCart()">🛒<span>Cart</span></button>
+  </nav>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
